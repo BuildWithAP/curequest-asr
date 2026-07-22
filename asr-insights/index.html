@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ASR Field Intelligence — FMC Abuja</title>
+<style>
+@font-face{font-family:"Playfair";src:url("../assets/fonts/Playfair-700.ttf");font-weight:700}
+@font-face{font-family:"Inter";src:url("../assets/fonts/Inter-400.ttf");font-weight:400}
+@font-face{font-family:"Inter";src:url("../assets/fonts/Inter-600.ttf");font-weight:600}
+@font-face{font-family:"Inter";src:url("../assets/fonts/Inter-700.ttf");font-weight:700}
+:root{
+  --navy:#0F1939; --navy-2:#22304F; --gold:#E3AF64; --gold-ink:#B8842F;
+  --paper:#FFFFFF; --sand:#F8F7F5; --line:#E7E3DA; --grey:#5B6172; --blue-grey:#9AA3BD;
+  --wa:#25D366;
+  --c-blue:#4468B8; --c-gold:#C08A35; --c-teal:#0E9384;
+  --maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter",system-ui,sans-serif;color:var(--navy);background:var(--sand);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:"Playfair";font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.ey{font-weight:700;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-ink)}
+
+/* ===== gate ===== */
+#gate{position:fixed;inset:0;background:var(--navy);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}
+#gate .box{background:#fff;border-radius:18px;padding:38px 34px;max-width:420px;width:100%;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+#gate h1{font-size:1.5rem;margin:14px 0 6px}
+#gate p{color:var(--grey);font-size:.92rem}
+#gate input{width:100%;margin:20px 0 12px;padding:13px 16px;font-size:1rem;border:1.5px solid var(--line);border-radius:10px;font-family:inherit}
+#gate input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+#gate button{width:100%;padding:13px;border:0;border-radius:999px;background:var(--gold);color:var(--navy);font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit}
+#gate button:hover{filter:brightness(1.05)}
+#gate .err{color:#B4232A;font-size:.88rem;min-height:1.2em;margin-top:10px}
+#gate .note{font-size:.78rem;color:var(--blue-grey);margin-top:16px}
+.lock-ic{width:44px;height:44px;border-radius:12px;background:var(--sand);display:inline-flex;align-items:center;justify-content:center;font-size:1.3rem}
+
+/* ===== header ===== */
+#app{display:none}
+.tophead{background:var(--navy);color:#fff;padding:34px 0 88px}
+.tophead .bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.tophead .brand{font-family:"Playfair";font-size:1.25rem}
+.tophead .brand span{color:var(--gold)}
+.tophead h1{font-size:clamp(1.7rem,3.4vw,2.5rem);margin-top:26px;color:#fff}
+.tophead .sub{color:var(--blue-grey);margin-top:10px;max-width:70ch}
+.lockbtn{background:transparent;border:1.5px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:8px 18px;font-family:inherit;font-weight:600;font-size:.85rem;cursor:pointer}
+.lockbtn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ===== stat tiles ===== */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:-56px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 15px;box-shadow:0 6px 18px rgba(15,25,57,.06)}
+.tile .n{font-family:"Playfair";font-size:2rem;line-height:1}
+.tile .l{font-size:.8rem;color:var(--grey);margin-top:6px}
+
+/* ===== cards / charts ===== */
+section{padding:34px 0 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 24px 20px;box-shadow:0 6px 18px rgba(15,25,57,.05)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.card h2{font-size:1.15rem;margin-bottom:4px}
+.card .cap{font-size:.83rem;color:var(--grey);margin-bottom:16px}
+.bars{display:flex;flex-direction:column;gap:10px}
+.brow{display:grid;grid-template-columns:150px 1fr 34px;align-items:center;gap:10px;font-size:.86rem}
+.brow .bl{color:var(--navy);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brow .btrack{height:14px;border-radius:0 4px 4px 0;position:relative;background:transparent}
+.brow .bfill{height:100%;border-radius:0 4px 4px 0;min-width:2px}
+.brow .bv{font-weight:700;font-size:.86rem;text-align:right}
+.brow:hover .bfill{filter:brightness(1.08)}
+details.tbl{margin-top:14px;font-size:.82rem;color:var(--grey)}
+details.tbl summary{cursor:pointer;font-weight:600}
+details.tbl table{border-collapse:collapse;margin-top:8px;width:100%}
+details.tbl td,details.tbl th{border:1px solid var(--line);padding:5px 9px;text-align:left}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--grey);margin-bottom:12px}
+.legend .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:baseline}
+
+/* insight callouts */
+.callouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.co{background:var(--navy);color:#fff;border-radius:16px;padding:22px}
+.co .ey{color:var(--gold)}
+.co h3{color:#fff;font-size:1.05rem;margin:8px 0 8px}
+.co p{font-size:.88rem;color:#C7CDE0}
+
+/* ===== call list ===== */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 14px}
+.toolbar input,.toolbar select{padding:10px 13px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:.88rem;background:#fff;color:var(--navy)}
+.toolbar input{flex:1;min-width:180px}
+.toolbar select{cursor:pointer}
+.count{font-size:.82rem;color:var(--grey);align-self:center;margin-left:auto}
+.person{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.person.dnc{opacity:.55;background:#FBFAF8}
+.person .who{min-width:0}
+.person .nm{font-weight:700;font-size:1rem}
+.person .sp{font-size:.84rem;color:var(--grey);margin-top:2px}
+.person .qt{font-size:.83rem;color:var(--navy-2);margin-top:8px;padding-left:10px;border-left:3px solid var(--gold);font-style:italic}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.chip{font-size:.7rem;font-weight:700;letter-spacing:.03em;padding:3px 9px;border-radius:999px;background:var(--sand);border:1px solid var(--line);color:var(--navy-2)}
+.chip.warn{background:#FCF3E4;border-color:#EAD3AC;color:var(--gold-ink)}
+.chip.bad{background:#FBEAEA;border-color:#EFC6C6;color:#B4232A}
+.acts{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:150px}
+.abtn{display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;border-radius:999px;font-size:.82rem;font-weight:700;border:1.5px solid var(--line);background:#fff;transition:transform .12s ease}
+.abtn:hover{transform:translateY(-1px)}
+.abtn.wa{background:var(--wa);border-color:var(--wa);color:#083b1e}
+.abtn.tel{background:var(--navy);border-color:var(--navy);color:#fff}
+.abtn.em{color:var(--navy)}
+.abtn svg{width:15px;height:15px;flex:0 0 auto}
+.empty{padding:40px;text-align:center;color:var(--grey);font-size:.9rem}
+footer{padding:44px 0 60px;color:var(--grey);font-size:.8rem}
+footer .card{padding:18px 22px}
+@media(max-width:640px){.person{grid-template-columns:1fr}.acts{flex-direction:row;flex-wrap:wrap}.brow{grid-template-columns:110px 1fr 30px}}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="box">
+    <div class="lock-ic">🔒</div>
+    <h1>ASR Field Intelligence</h1>
+    <p>Restricted to the CureQuest Global team. Enter the access passcode to unlock this dashboard.</p>
+    <input id="pw" type="password" placeholder="Passcode" autocomplete="off" autofocus>
+    <button id="unlock">Unlock</button>
+    <div class="err" id="err"></div>
+    <div class="note">Contact data is encrypted in this page (AES-256) and only decrypts in your browser.</div>
+  </div>
+</div>
+
+<div id="app">
+  <div class="tophead">
+    <div class="wrap">
+      <div class="bar">
+        <div class="brand">CureQuest <span>·</span> ASR</div>
+        <button class="lockbtn" id="lock">Lock dashboard</button>
+      </div>
+      <div class="ey" style="color:var(--gold);margin-top:30px">Field Intelligence · Specialist Insight Forms</div>
+      <h1>FMC Abuja · first specialist harvest</h1>
+      <p class="sub" id="metaline"></p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="tiles" id="tiles"></div>
+  </div>
+
+  <section class="wrap">
+    <div class="grid2">
+      <div class="card">
+        <h2>What they want from ASR</h2>
+        <div class="cap">Q2: "Which opportunities would be most valuable to you?" (up to 3 picks each)</div>
+        <div class="bars" id="ch-opps"></div>
+        <details class="tbl"><summary>Table view</summary><div id="ch-opps-t"></div></details>
+      </div>
+      <div class="card">
+        <h2>Biggest referral challenge</h2>
+        <div class="cap">Q1 free-text answers grouped into themes (one answer can hit several)</div>
+        <div class="bars" id="ch-themes"></div>
+        <details class="tbl"><summary>Table view</summary><div id="ch-themes-t"></div></details>
+      </div>
+      <div class="card">
+        <h2>Specialty mix</h2>
+        <div class="cap">Respondents by department group</div>
+        <div class="bars" id="ch-spec"></div>
+        <details class="tbl"><summary>Table view</summary><div id="ch-spec-t"></div></details>
+      </div>
+      <div class="card">
+        <h2>Preferred contact channel</h2>
+        <div class="cap">Q4: how they asked to be contacted (multi-select; 4 left it blank)</div>
+        <div class="legend" id="ch-pref-lg"></div>
+        <div class="bars" id="ch-pref"></div>
+        <details class="tbl"><summary>Table view</summary><div id="ch-pref-t"></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="callouts">
+      <div class="co"><div class="ey">Insight 01</div><h3>Lead with fellowships, not referrals</h3><p>Training &amp; fellowships out-poll referral pathways roughly 17 to 10. The winning first message is career value (training, research, collaboration), with referral economics second.</p></div>
+      <div class="co"><div class="ey">Insight 02</div><h3>Affordability is the real blocker</h3><p>The most-named referral challenge is patient finances. A curated pathway with transparent costing directly answers the top two pain points in one move.</p></div>
+      <div class="co"><div class="ey">Insight 03</div><h3>Paediatrics self-organised</h3><p>6 of 22 respondents are paediatricians (plus a paediatric surgeon). FMC Jabi paeds is a warm cluster — worth a dedicated fellowship-focused session rather than generic onboarding.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="calllist">
+    <div class="card">
+      <h2>Call list</h2>
+      <div class="cap">Filter, then tap WhatsApp / Call / Email. WhatsApp opens with a personalised intro from Diana referencing each doctor's own interest.</div>
+      <div class="toolbar">
+        <input id="q" type="search" placeholder="Search name, specialty, email…">
+        <select id="f-group"><option value="">All specialties</option></select>
+        <select id="f-pref"><option value="">Any preferred channel</option><option>WhatsApp</option><option>Email</option><option>Phone</option><option value="__none">None stated</option></select>
+        <select id="f-opp"><option value="">Any interest</option><option value="F">Fellowships &amp; training</option><option value="S">Research support</option><option value="I">Intl collaboration</option><option value="R">Referral pathways</option></select>
+        <select id="f-status"><option value="">All statuses</option><option value="ok">Ready to contact</option><option value="verify">Needs verification</option><option value="dnc">Do not contact</option></select>
+        <span class="count" id="count"></span>
+      </div>
+      <div id="list"></div>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <div class="card">
+      <strong>Internal use only.</strong> Collected on paper at FMC Abuja with consent to stay connected (Q4); honour every opt-out. To change the passcode or update records, re-run <code>encrypt.mjs</code> in <code>~/Documents/CureQuest-ASR-Insights/</code> and redeploy.
+    </div>
+  </footer>
+</div>
+
+<script>
+const PAYLOAD = {"v":1,"kdf":"PBKDF2-SHA256","iter":310000,"salt":"be1j5cEo3g0okXVyfkclwA==","iv":"83QZyE6cHjUG9N/8","ct":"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"};
+const $ = s => document.querySelector(s);
+const b64u8 = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+
+async function decrypt(pass){
+  const km = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:b64u8(PAYLOAD.salt), iterations:PAYLOAD.iter, hash:"SHA-256"}, km, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+  const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64u8(PAYLOAD.iv)}, key, b64u8(PAYLOAD.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+const OPP = {R:"Trusted referral pathways", I:"International clinical collaboration", F:"Clinical fellowships & training", S:"Clinical research support"};
+const OPP_SHORT = {R:"Referral pathways", I:"Intl collaboration", F:"Fellowships & training", S:"Research support"};
+const GREET = {1:"Dr. Olawoye",2:"Dr. Popoola",3:"Mrs. Major",4:"Dr. Aniede",5:"Dr. Eze",6:"Dr. Achusi",7:"Dr. Ekaidem",8:"Dr. Eziechila",9:"Dr. Maduka",10:"Dr. Kefas",11:"Ruth",12:"Dr. Ayeni",13:"Dr. Uwaezuoke",14:"Dr. Mustapha",15:"Dr. Okwu",16:"Dr. Alioke",17:"Dr. Gimba",18:"Dr. Okoko",19:"Dr. Iyobosa",20:"Dr. Ohayi",21:"Dr. Apeh",22:"Dr. Ekwebelam"};
+const INTEREST_TXT = {F:"clinical fellowships and training", I:"international clinical collaboration", S:"clinical research support", R:"trusted referral pathways"};
+
+let DATA = null;
+
+function waLink(p){
+  const num = "234" + p.phone.replace(/\D/g,"").replace(/^0/,"");
+  const order = ["F","I","S","R"].filter(k => p.opps.includes(k));
+  const interest = order.length ? INTEREST_TXT[order[0]] : "the ASR network";
+  const msg = `Hello ${GREET[p.id]||p.name}, this is Diana from CureQuest Global (African Specialist Referral Network). Thank you for filling our specialist insight form at FMC Abuja. I'd love to follow up on your interest in ${interest} — when would be a good time for a quick chat?`;
+  return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+}
+function telLink(p){ return "tel:+234" + p.phone.replace(/\D/g,"").replace(/^0/,""); }
+
+function status(p){
+  if (p.flags.includes("opted-out")) return "dnc";
+  if (p.flags.includes("verify-phone") || p.emailVerify || p.flags.includes("incomplete-form")) return "verify";
+  return "ok";
+}
+
+function bar(el, rows, color, total, tblEl){
+  const max = Math.max(...rows.map(r => r[1]));
+  el.innerHTML = rows.map(([l,v]) =>
+    `<div class="brow" title="${l}: ${v} of ${total}">
+       <div class="bl">${l}</div>
+       <div class="btrack"><div class="bfill" style="width:${(v/max*100).toFixed(1)}%;background:${color}"></div></div>
+       <div class="bv">${v}</div>
+     </div>`).join("");
+  if (tblEl) tblEl.innerHTML = `<table><tr><th>Category</th><th>Count</th><th>% of ${total}</th></tr>` +
+    rows.map(([l,v]) => `<tr><td>${l}</td><td>${v}</td><td>${Math.round(v/total*100)}%</td></tr>`).join("") + "</table>";
+}
+
+function render(d){
+  DATA = d;
+  const P = d.people;
+  $("#metaline").textContent = `${d.meta.uniqueRespondents} unique respondents · collected at ${d.meta.collectedAt} · digitised ${d.meta.digitizedOn} from the paper forms (${d.meta.source}).`;
+
+  const yes = P.filter(p => p.connect === "yes").length;
+  const waReady = P.filter(p => p.phone && !p.flags.includes("opted-out")).length;
+  const verify = P.filter(p => status(p) === "verify").length;
+  const fell = P.filter(p => p.opps.includes("F")).length;
+  $("#tiles").innerHTML = [
+    [P.length, "unique respondents"],
+    [yes, "said yes to staying connected"],
+    [waReady, "reachable on WhatsApp"],
+    [fell, "want fellowships & training"],
+    [verify, "records need verification"]
+  ].map(([n,l]) => `<div class="tile"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+
+  // charts
+  const oppRows = ["F","S","I","R"].map(k => [OPP_SHORT[k], P.filter(p => p.opps.includes(k)).length]);
+  bar($("#ch-opps"), oppRows, "var(--c-gold)", P.length, $("#ch-opps-t"));
+
+  const themeCounts = {};
+  P.forEach(p => p.themes.forEach(t => themeCounts[t] = (themeCounts[t]||0)+1));
+  const themeRows = Object.entries(themeCounts).sort((a,b) => b[1]-a[1]);
+  bar($("#ch-themes"), themeRows, "var(--c-blue)", P.length, $("#ch-themes-t"));
+
+  const gc = {};
+  P.forEach(p => gc[p.group] = (gc[p.group]||0)+1);
+  const gRows = Object.entries(gc).sort((a,b) => b[1]-a[1]);
+  bar($("#ch-spec"), gRows, "var(--c-teal)", P.length, $("#ch-spec-t"));
+
+  const PREF_COLORS = {WhatsApp:"var(--c-teal)", Email:"var(--c-blue)", Phone:"var(--c-gold)"};
+  const prefRows = ["WhatsApp","Email","Phone"].map(k => [k, P.filter(p => p.pref.includes(k)).length]);
+  $("#ch-pref-lg").innerHTML = prefRows.map(([l]) => `<span><span class="sw" style="background:${PREF_COLORS[l]}"></span>${l}</span>`).join("");
+  const maxP = Math.max(...prefRows.map(r => r[1]));
+  $("#ch-pref").innerHTML = prefRows.map(([l,v]) =>
+    `<div class="brow" title="${l}: ${v} of ${P.length}">
+       <div class="bl">${l}</div>
+       <div class="btrack"><div class="bfill" style="width:${(v/maxP*100).toFixed(1)}%;background:${PREF_COLORS[l]}"></div></div>
+       <div class="bv">${v}</div>
+     </div>`).join("");
+  $("#ch-pref-t").innerHTML = `<table><tr><th>Channel</th><th>Count</th></tr>` + prefRows.map(([l,v]) => `<tr><td>${l}</td><td>${v}</td></tr>`).join("") + `<tr><td>None stated</td><td>${P.filter(p=>!p.pref.length).length}</td></tr></table>`;
+
+  // group filter options
+  gRows.forEach(([g]) => { const o = document.createElement("option"); o.textContent = g; $("#f-group").appendChild(o); });
+
+  ["#q","#f-group","#f-pref","#f-opp","#f-status"].forEach(s => $(s).addEventListener("input", renderList));
+  renderList();
+  $("#gate").style.display = "none";
+  $("#app").style.display = "block";
+}
+
+const ICONS = {
+  wa: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5 14.2c-.2.6-1.2 1.1-1.7 1.2-.4 0-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.3.4c-.1.2-.2.3 0 .6.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.8 1.7.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .8-.2 1.3z"/></svg>`,
+  tel: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>`,
+  em: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>`
+};
+
+function renderList(){
+  const P = DATA.people;
+  const q = $("#q").value.trim().toLowerCase();
+  const g = $("#f-group").value, pr = $("#f-pref").value, op = $("#f-opp").value, st = $("#f-status").value;
+  const rows = P.filter(p => {
+    if (q && !(p.name + " " + p.specialty + " " + p.email + " " + p.group).toLowerCase().includes(q)) return false;
+    if (g && p.group !== g) return false;
+    if (pr === "__none" ? p.pref.length : (pr && !p.pref.includes(pr))) return false;
+    if (op && !p.opps.includes(op)) return false;
+    if (st && status(p) !== st) return false;
+    return true;
+  });
+  $("#count").textContent = `${rows.length} of ${P.length}`;
+  $("#list").innerHTML = rows.length ? rows.map(personCard).join("") : `<div class="empty">No records match these filters.</div>`;
+}
+
+function personCard(p){
+  const s = status(p);
+  const chips = [];
+  p.opps.forEach(k => chips.push(`<span class="chip">${OPP_SHORT[k]}</span>`));
+  if (p.pref.length) chips.push(`<span class="chip">Prefers: ${p.pref.join(" / ")}</span>`);
+  if (p.flags.includes("opted-out")) chips.push(`<span class="chip bad">Opted out · do not contact</span>`);
+  if (p.flags.includes("verify-phone")) chips.push(`<span class="chip warn">Verify phone</span>`);
+  if (p.emailVerify) chips.push(`<span class="chip warn">Verify email</span>`);
+  if (p.flags.includes("incomplete-form")) chips.push(`<span class="chip warn">Incomplete form</span>`);
+  if (p.flags.includes("no-phone")) chips.push(`<span class="chip warn">No phone given</span>`);
+  if (p.flags.includes("starred-form")) chips.push(`<span class="chip">★ Flagged in field</span>`);
+  if (p.flags.includes("non-physician")) chips.push(`<span class="chip">Non-physician</span>`);
+  if (p.connect === "yes") chips.push(`<span class="chip">Consented to contact</span>`);
+
+  const acts = [];
+  if (s !== "dnc") {
+    if (p.phone) {
+      acts.push(`<a class="abtn wa" target="_blank" rel="noopener" href="${waLink(p)}">${ICONS.wa} WhatsApp</a>`);
+      acts.push(`<a class="abtn tel" href="${telLink(p)}">${ICONS.tel} ${p.phone}</a>`);
+      if (p.phone2) acts.push(`<a class="abtn tel" href="tel:+234${p.phone2.replace(/^0/,"")}">${ICONS.tel} ${p.phone2}</a>`);
+    }
+    if (p.email) acts.push(`<a class="abtn em" href="mailto:${p.email}">${ICONS.em} Email</a>`);
+  }
+
+  return `<div class="person ${s === "dnc" ? "dnc" : ""}">
+    <div class="who">
+      <div class="nm">${p.name}</div>
+      <div class="sp">${p.specialty} · ${p.hospital}${p.email ? " · " + p.email : ""}</div>
+      ${p.challenge && p.challenge !== "(left blank)" ? `<div class="qt">“${p.challenge}”</div>` : ""}
+      ${p.q3 && p.q3 !== "(left blank)" ? `<div class="qt" style="border-left-color:var(--c-teal)">One ask: “${p.q3}”</div>` : ""}
+      <div class="chips">${chips.join("")}</div>
+    </div>
+    <div class="acts">${acts.join("")}</div>
+  </div>`;
+}
+
+async function tryUnlock(){
+  const pass = $("#pw").value;
+  if (!pass) return;
+  $("#err").textContent = "";
+  $("#unlock").textContent = "Unlocking…";
+  try {
+    const d = await decrypt(pass);
+    sessionStorage.setItem("asr_pw", pass);
+    render(d);
+  } catch(e) {
+    $("#err").textContent = "Wrong passcode — try again.";
+    $("#unlock").textContent = "Unlock";
+  }
+}
+$("#unlock").addEventListener("click", tryUnlock);
+$("#pw").addEventListener("keydown", e => { if (e.key === "Enter") tryUnlock(); });
+$("#lock")?.addEventListener("click", () => { sessionStorage.removeItem("asr_pw"); location.reload(); });
+
+const saved = sessionStorage.getItem("asr_pw");
+if (saved) { $("#pw").value = saved; tryUnlock(); }
+</script>
+</body>
+</html>
