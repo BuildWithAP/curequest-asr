@@ -23,6 +23,7 @@
       <a href="#how">How it works</a>
       <a href="#benefits">Benefits</a>
       <a href="#partners">Partners</a>
+      <a href="ivf/">IVF Webinar</a>
     </nav>
     <div class="cta-wrap">
       <a class="btn btn-wa" href="https://wa.me/2349167664280" target="_blank" rel="noopener">
@@ -57,6 +58,64 @@
       <div class="media"><img src="assets/img/hero-team.jpg" alt="A diverse team of medical specialists"></div>
     </div>
   </div>
+</section>
+
+<!-- FEATURED CAROUSEL -->
+<section class="carousel" id="featured" aria-label="Featured" aria-roledescription="carousel">
+  <div class="viewport">
+    <div class="track" id="carTrack">
+
+      <!-- Slide 1: India IVF Webinar -->
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+        <div class="wrap">
+          <div>
+            <div class="s-ey">Free Webinar · with India IVF &amp; Royal Assist</div>
+            <h2>From Years of <span class="pink">&ldquo;Why?&rdquo;</span> to a Positive Test</h2>
+            <p>A free online session on complex fertility journeys with Dr. Richika Sahay Shukla, Co-Founder &amp; Medical Director, India IVF.</p>
+            <div class="s-meta"><span>Wed 26 Aug 2026</span><span>3:00 PM IST</span><span>Online · 60 min + live Q&amp;A</span></div>
+            <div class="s-actions">
+              <a class="btn btn-pink" href="https://docs.google.com/forms/d/e/1FAIpQLSfRyeIvb151gQIoANnlqd5VCMJcCqHSEpJJsT8vi0dvvJ_WYA/viewform" target="_blank" rel="noopener">Reserve your seat</a>
+              <a class="btn btn-ghost" href="ivf/">Webinar details</a>
+            </div>
+          </div>
+          <div class="s-media"><a href="ivf/"><img src="assets/img/india-ivf-webinar.jpg" alt="India IVF webinar: From Years of Why to a Positive Test, 26 August 2026"></a></div>
+        </div>
+      </div>
+
+      <!-- Slide 2: The network -->
+      <div class="slide plain" role="group" aria-roledescription="slide" aria-label="2 of 3">
+        <div class="wrap">
+          <div>
+            <div class="s-ey">The network</div>
+            <h2>60+ specialists. 5 markets. <span class="pink">One platform.</span></h2>
+            <p>Access to trusted referral pathways, curated opportunities and global partner hospitals — built for African specialists.</p>
+            <div class="s-actions">
+              <a class="btn btn-gold" href="#why">Why ASR</a>
+              <a class="btn btn-ghost" href="#how">How it works</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Differentiator -->
+      <div class="slide plain" role="group" aria-roledescription="slide" aria-label="3 of 3">
+        <div class="wrap">
+          <div>
+            <div class="s-ey">Why it matters</div>
+            <h2>Your referral should <span class="pink">stay yours.</span></h2>
+            <p>Stop patients being sent abroad through informal middlemen. Refer through a network that keeps the value with the treating consultant.</p>
+            <div class="s-actions">
+              <a class="btn btn-wa" href="https://wa.me/2349167664280" target="_blank" rel="noopener">Join the network</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <button class="arrow prev" id="carPrev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <button class="arrow next" id="carNext" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+  <div class="dots" id="carDots" role="tablist" aria-label="Choose slide"></div>
 </section>
 
 <!-- PLATFORM PILLARS -->
@@ -211,6 +270,48 @@
   document.querySelectorAll('#menu a').forEach(function(a){
     a.addEventListener('click',function(){document.getElementById('menu').classList.remove('open');});
   });
+
+  // Featured carousel
+  (function(){
+    var track=document.getElementById('carTrack');
+    if(!track) return;
+    var slides=track.children, n=slides.length, i=0, timer=null, DELAY=6000;
+    var dotsWrap=document.getElementById('carDots');
+    for(var d=0; d<n; d++){
+      var b=document.createElement('button');
+      b.setAttribute('role','tab');
+      b.setAttribute('aria-label','Go to slide '+(d+1));
+      (function(idx){ b.addEventListener('click',function(){ go(idx); reset(); }); })(d);
+      dotsWrap.appendChild(b);
+    }
+    var dots=dotsWrap.children;
+    function render(){
+      track.style.transform='translateX(-'+(i*100)+'%)';
+      for(var k=0;k<n;k++){ dots[k].setAttribute('aria-current', k===i?'true':'false'); }
+    }
+    function go(idx){ i=(idx+n)%n; render(); }
+    function next(){ go(i+1); }
+    function prev(){ go(i-1); }
+    function start(){ timer=setInterval(next, DELAY); }
+    function reset(){ clearInterval(timer); start(); }
+    document.getElementById('carNext').addEventListener('click',function(){ next(); reset(); });
+    document.getElementById('carPrev').addEventListener('click',function(){ prev(); reset(); });
+    var car=document.getElementById('featured');
+    car.addEventListener('mouseenter',function(){ clearInterval(timer); });
+    car.addEventListener('mouseleave',start);
+    // touch swipe
+    var x0=null;
+    car.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; },{passive:true});
+    car.addEventListener('touchend',function(e){
+      if(x0===null) return;
+      var dx=e.changedTouches[0].clientX-x0;
+      if(Math.abs(dx)>40){ dx<0?next():prev(); reset(); }
+      x0=null;
+    });
+    // pause when tab hidden
+    document.addEventListener('visibilitychange',function(){ document.hidden?clearInterval(timer):reset(); });
+    render(); start();
+  })();
 </script>
 </body>
 </html>
